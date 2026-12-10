@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://rnh5lrlaqueh"
+path="res://.godot/imported/Subspace Sequence(MP3_160K).mp3-5bfbff1ae9046e43b52837e9aebd8786.mp3str"
+
+[deps]
+
+source_file="res://assets/music/Subspace Sequence(MP3_160K).mp3"
+dest_files=["res://.godot/imported/Subspace Sequence(MP3_160K).mp3-5bfbff1ae9046e43b52837e9aebd8786.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bmvsklx0g4tse"]
+
+[ext_resource type="Shader" uid="uid://jc0bematymbn" path="res://scripts/shaders/skybox.gdshader" id="1_ltgka"]
+
+[resource]
+shader = ExtResource("1_ltgka")
+shader_parameter/base_color = Color(0.5833206, 0.6496411, 1, 1)
+shader_parameter/cloud_layer_1_color = Color(0.08, 0.25, 0.45, 1)
+shader_parameter/cloud_layer_2_color = Color(0.55, 0.2, 0.35, 1)
+shader_parameter/horizon_glow_color = Color(0.8, 0.4, 0.2, 1)
+shader_parameter/speed_layer_1 = 0.015
+shader_parameter/speed_layer_2 = -0.02
+shader_parameter/scale_layer_1 = 2.5
+shader_parameter/scale_layer_2 = 5.0

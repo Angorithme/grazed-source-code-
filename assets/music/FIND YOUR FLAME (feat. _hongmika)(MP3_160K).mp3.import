@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bj6a6hd1e2lhe"
+path="res://.godot/imported/FIND YOUR FLAME (feat. _hongmika)(MP3_160K).mp3-26c3747956f254afb7a3410f47ae294e.mp3str"
+
+[deps]
+
+source_file="res://assets/music/FIND YOUR FLAME (feat. _hongmika)(MP3_160K).mp3"
+dest_files=["res://.godot/imported/FIND YOUR FLAME (feat. _hongmika)(MP3_160K).mp3-26c3747956f254afb7a3410f47ae294e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

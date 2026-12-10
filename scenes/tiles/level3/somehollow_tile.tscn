@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cw32f7l0o1p3f"]
+
+[ext_resource type="Material" uid="uid://di3oi37qmfkjk" path="res://assets/materials/tile3_material.tres" id="1_vu5nu"]
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="2_08ixs"]
+[ext_resource type="Material" uid="uid://cr8ssprf3jfnb" path="res://assets/materials/bsstile_material.tres" id="3_08ixs"]
+[ext_resource type="PackedScene" uid="uid://ccpq5pjll6iis" path="res://scenes/props/decorations/shelf.tscn" id="4_0ftay"]
+[ext_resource type="PackedScene" uid="uid://bglubot2km37m" path="res://scenes/props/decorations/drawer.tscn" id="5_vnfcy"]
+[ext_resource type="PackedScene" uid="uid://dgs52iggrxyek" path="res://scenes/props/decorations/lamp.tscn" id="6_87ckc"]
+
+[node name="LongTile" type="Node3D" unique_id=668169966]
+
+[node name="StartNode" type="Node3D" parent="." unique_id=1867533910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="EndNode" type="Node3D" parent="." unique_id=467034006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1123040027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -1, 0)
+material_override = ExtResource("1_vu5nu")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_08ixs")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=325251207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = ExtResource("1_vu5nu")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_08ixs")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=641401784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -1, 0)
+material_override = ExtResource("1_vu5nu")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_08ixs")
+
+[node name="Outlines" type="Node3D" parent="." unique_id=11110672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Outlines" unique_id=1535682500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.2275, 0)
+size = Vector3(21, 0.45, 31)
+material = ExtResource("3_08ixs")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Outlines/CSGBox3D4" unique_id=1887479296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2275, 0)
+operation = 2
+size = Vector3(20, 1, 30)
+material = ExtResource("3_08ixs")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Outlines" unique_id=1482166643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -1.7774999, 0)
+size = Vector3(20.5, 0.45, 30.5)
+material = ExtResource("3_08ixs")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Outlines/CSGBox3D5" unique_id=2124580391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, -0.22749996, 0)
+operation = 2
+size = Vector3(2.4, 1, 30)
+material = ExtResource("3_08ixs")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Outlines/CSGBox3D5" unique_id=209536523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, -0.22749996, 0)
+operation = 2
+size = Vector3(2.4, 1, 30)
+material = ExtResource("3_08ixs")
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1277545810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+
+[node name="Shelf" parent="Decorations" unique_id=1293115815 instance=ExtResource("4_0ftay")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 25.062294, 9.536743e-07, 4.630825)
+
+[node name="Drawer" parent="Decorations" unique_id=1775453718 instance=ExtResource("5_vnfcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.696392, 0, -6.1379247)
+
+[node name="Drawer2" parent="Decorations" unique_id=1580523095 instance=ExtResource("5_vnfcy")]
+transform = Transform3D(0.9975233, 0, 0.07033792, 0, 1, 0, -0.07033792, 0, 0.9975233, 5.712372, 0, -3.6318836)
+
+[node name="Drawer3" parent="Decorations/Drawer2" unique_id=231781452 instance=ExtResource("5_vnfcy")]
+transform = Transform3D(0.9839891, 0, -0.17822905, 0, 1, 0, 0.17822905, 0, 0.9839891, 0.024116516, 2, -1.100483)
+
+[node name="Lamp" parent="Decorations" unique_id=1764689938 instance=ExtResource("6_87ckc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 0, 10)
+
+[node name="Lamp2" parent="Decorations" unique_id=1447849075 instance=ExtResource("6_87ckc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 0, 0)
+
+[node name="Lamp3" parent="Decorations" unique_id=838220187 instance=ExtResource("6_87ckc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 0, -10)
+
+[node name="Lamp4" parent="Decorations" unique_id=1087033231 instance=ExtResource("6_87ckc")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 25, 0, 10)
+
+[node name="Lamp5" parent="Decorations" unique_id=813535305 instance=ExtResource("6_87ckc")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 25, 0, 0)
+
+[node name="Lamp6" parent="Decorations" unique_id=1137154003 instance=ExtResource("6_87ckc")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 25, 0, -10)

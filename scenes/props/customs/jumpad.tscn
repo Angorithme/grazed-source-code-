@@ -1,0 +1,45 @@
+[gd_scene format=4 uid="uid://et0m3v871fj5"]
+
+[ext_resource type="Texture2D" uid="uid://yi7t3hhu3a1r" path="res://assets/textures/tiles/texture_13.svg" id="1_n2cmd"]
+
+[sub_resource type="GDScript" id="GDScript_b56n6"]
+script/source = "extends Node3D
+
+@export var jump_force: float = 25.0
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is Player:
+		body.velocity.y = jump_force
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ox0n"]
+albedo_color = Color(0, 1.8247963, 0, 1)
+albedo_texture = ExtResource("1_n2cmd")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n2cmd"]
+_surfaces = [{
+"aabb": AABB(-2.5, -0.05, -2.5, 5, 0.1, 5),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"material": SubResource("StandardMaterial3D_0ox0n"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAgwM3MTL0AACBAAAAgwM3MTL0AACDAAAAgwM3MTD0AACDAAAAgQM3MTL0AACDAAAAgwM3MTL0AACDAAAAgwM3MTL0AACBAAAAgwM3MTD0AACDAAAAgwM3MTL0AACDAAAAgQM3MTL0AACDAAAAgwM3MTD0AACDAAAAgwM3MTD0AACBAAAAgwM3MTL0AACBAAAAgwM3MTL0AACBAAAAgwM3MTD0AACBAAAAgQM3MTD0AACBAAAAgQM3MTD0AACBAAAAgwM3MTD0AACBAAAAgwM3MTD0AACDAAAAgwM3MTL0AACBAAAAgQM3MTL0AACBAAAAgQM3MTL0AACDAAAAgQM3MTD0AACBAAAAgQM3MTL0AACBAAAAgwM3MTL0AACBAAAAgQM3MTL0AACDAAAAgQM3MTL0AACBAAAAgQM3MTD0AACBAAAAgQM3MTL0AACDAAAAgQM3MTD0AACDAAAAgwM3MTD0AACDAAAAgwM3MTD0AACDAAAAgQM3MTD0AACDAAAAgQM3MTD0AACBAAAAgQM3MTD0AACBAAAAgQM3MTD0AACDAAAAgQM3MTL0AACDAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ek5wd"]
+data = PackedVector3Array(-2.5, -0.05, 2.5, -2.5, -0.05, -2.5, -2.5, 0.05, -2.5, 2.5, -0.05, -2.5, -2.5, -0.05, -2.5, -2.5, -0.05, 2.5, -2.5, 0.05, -2.5, -2.5, -0.05, -2.5, 2.5, -0.05, -2.5, -2.5, 0.05, -2.5, -2.5, 0.05, 2.5, -2.5, -0.05, 2.5, -2.5, -0.05, 2.5, -2.5, 0.05, 2.5, 2.5, 0.05, 2.5, 2.5, 0.05, 2.5, -2.5, 0.05, 2.5, -2.5, 0.05, -2.5, -2.5, -0.05, 2.5, 2.5, -0.05, 2.5, 2.5, -0.05, -2.5, 2.5, 0.05, 2.5, 2.5, -0.05, 2.5, -2.5, -0.05, 2.5, 2.5, -0.05, -2.5, 2.5, -0.05, 2.5, 2.5, 0.05, 2.5, 2.5, -0.05, -2.5, 2.5, 0.05, -2.5, -2.5, 0.05, -2.5, -2.5, 0.05, -2.5, 2.5, 0.05, -2.5, 2.5, 0.05, 2.5, 2.5, 0.05, 2.5, 2.5, 0.05, -2.5, 2.5, -0.05, -2.5)
+
+[node name="Jumpad" type="Node3D" unique_id=1960571584]
+script = SubResource("GDScript_b56n6")
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="." unique_id=2045353836]
+mesh = SubResource("ArrayMesh_n2cmd")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1566639288]
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1374549697]
+shape = SubResource("ConcavePolygonShape3D_ek5wd")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://mgv61ey0xumo"]
+
+[ext_resource type="Script" uid="uid://cbde7m6quu5mm" path="res://scripts/ui/music_player.gd" id="1_ouwvb"]
+[ext_resource type="Texture2D" uid="uid://cwto5tsh7u24x" path="res://assets/textures/ui/disk.png" id="1_vm20o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nsrm0"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 0.8627451)
+corner_radius_top_left = 80
+corner_radius_bottom_left = 80
+
+[sub_resource type="LabelSettings" id="LabelSettings_ouwvb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dd80"]
+font_size = 20
+font_color = Color(0.78431374, 0.78431374, 0.78431374, 0.60784316)
+
+[node name="MusicPlayer" type="Control" unique_id=467879737]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ouwvb")
+
+[node name="Panel" type="Panel" parent="." unique_id=385525565]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -50)
+theme_override_styles/panel = SubResource("StyleBoxFlat_nsrm0")
+
+[node name="Label" type="Label" parent="Panel" unique_id=134866756]
+z_index = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -59.0
+offset_right = 60.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, -8)
+text = "Music Name
+Composer"
+label_settings = SubResource("LabelSettings_ouwvb")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel" unique_id=285250728]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.0
+offset_right = 60.0
+offset_bottom = 59.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 2)
+text = "playing..."
+label_settings = SubResource("LabelSettings_3dd80")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=927303833]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_right = 120.0
+offset_bottom = 60.0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_vm20o")
+expand_mode = 1

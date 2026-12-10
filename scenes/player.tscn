@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://kvv3rr7phtwv"]
+
+[ext_resource type="Script" uid="uid://bxmredip663r1" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="AudioStream" uid="uid://dw35i7v2dq3hf" path="res://assets/audio/player/jump_sound.ogg" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://drvt6vjvbervd" path="res://assets/audio/player/sliding_sound.ogg" id="3_dqkch"]
+[ext_resource type="AudioStream" uid="uid://c5xv7giwayiie" path="res://assets/audio/player/player_hurt_sound.ogg" id="4_dqkch"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0ox0n"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+
+[node name="Player" type="CharacterBody3D" unique_id=263890549]
+script = ExtResource("1_3vyb7")
+base_fov = 80.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=313608748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_0ox0n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1562675624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="Head" type="Node3D" parent="." unique_id=134969095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=645276782]
+
+[node name="RightRay" type="RayCast3D" parent="Head" unique_id=691159369]
+target_position = Vector3(-2, 0, 0)
+hit_from_inside = true
+
+[node name="LeftRay" type="RayCast3D" parent="Head" unique_id=875950927]
+target_position = Vector3(2, 0, 0)
+hit_from_inside = true
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=670776600]
+stream = ExtResource("2_qhqgy")
+volume_db = 3.0
+
+[node name="SlidingSound" type="AudioStreamPlayer" parent="." unique_id=164758051]
+stream = ExtResource("3_dqkch")
+volume_db = 7.0
+parameters/looping = true
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=1665856497]
+stream = ExtResource("4_dqkch")
+volume_db = 5.0

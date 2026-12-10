@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://eoee05mv6uuq"]
+
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="1_6iamk"]
+[ext_resource type="Script" uid="uid://j8myg2jfiyq6" path="res://scripts/levels/level_1.gd" id="1_nsrm0"]
+[ext_resource type="Texture2D" uid="uid://byvnfey5m41sm" path="res://icon.svg" id="3_nsrm0"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0ox0n"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="LabelSettings" id="LabelSettings_nsrm0"]
+line_spacing = 2.0
+font_size = 20
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Level1" type="Node3D" unique_id=1292024897]
+script = ExtResource("1_nsrm0")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=153272635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(15, 2, 15)
+material = ExtResource("1_6iamk")
+
+[node name="Sprite3D" type="Sprite3D" parent="CSGBox3D" unique_id=1448062974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -6)
+pixel_size = 0.02
+texture = SubResource("ViewportTexture_0ox0n")
+
+[node name="Node3D" type="Node3D" parent="CSGBox3D" unique_id=522342899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -7.5)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=715487240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+pixel_size = 0.07
+billboard = 1
+texture = ExtResource("3_nsrm0")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=860607969]
+transparent_bg = true
+
+[node name="Tutorial" type="Control" parent="SubViewport" unique_id=522125255]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="SubViewport/Tutorial" unique_id=966815386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SubViewport/Tutorial/Panel" unique_id=1269237834]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -164.0
+offset_right = 688.0
+offset_bottom = 164.0
+grow_vertical = 2
+text = "Tutorial:
+
+Hold \"W\" while next to a wall, to Wall Run
+Hold \"C\" on ground to slide
+
+While in air, Press \"C\" to Slam downwards,
+the more you are slamming downwards, 
+the more momentum you lose
+
+While sliding, Press \"Space\" to jump,
+works similarly to a bunny hop"
+label_settings = SubResource("LabelSettings_nsrm0")

@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://wufqw7lb5ayh"]
+
+[ext_resource type="PackedScene" uid="uid://kvv3rr7phtwv" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Material" uid="uid://i45npruh3rc8" path="res://assets/materials/skybox/skybox_1.tres" id="1_sugp2"]
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://mgv61ey0xumo" path="res://scenes/ui/music_player.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dnv216has4fbf" path="res://assets/textures/ui/crank.png" id="5_tbgi4"]
+
+[sub_resource type="Sky" id="Sky_3vyb7"]
+sky_material = ExtResource("1_sugp2")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_3vyb7")
+glow_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_jyhfs"]
+font_size = 28
+
+[sub_resource type="GDScript" id="GDScript_jyhfs"]
+script/source = "extends TextureRect
+
+
+@onready var arrow: Panel = $Panel
+@onready var label: Label = $Control/Label
+
+var player: Player
+
+func _ready() -> void:
+	player = get_tree().current_scene.get_node(\"Player\")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if not player: return
+	var speed := player.velocity.length()
+	var objective_rotation := deg_to_rad(speed) * 5.0 - 0.7
+	
+	if speed > 48.0:
+		label.visible = true
+		objective_rotation = 3.82
+	else:
+		label.visible = false
+	arrow.rotation = lerp(arrow.rotation, objective_rotation, 0.9 * delta / 0.016)
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbgi4"]
+font_size = 30
+font_color = Color(1, 0, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ox0n"]
+font_size = 20
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font_size = 8
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fdjtx"]
+font_size = 54
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_tbgi4"]
+script/source = "extends Label
+
+
+func _process(_delta: float) -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		queue_free()
+"
+
+[node name="Main" type="Node3D" unique_id=1810922371]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1468794997]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=963544681]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_bake_mode = 1
+shadow_enabled = true
+sky_mode = 1
+
+[node name="Level" type="Node" parent="." unique_id=1868434855]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=320719625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 10757)
+use_collision = true
+size = Vector3(200, 2, 200)
+material = ExtResource("2_sugp2")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Level" unique_id=119628576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 5, 10768.25)
+use_collision = true
+size = Vector3(20, 10, 2.5)
+material = ExtResource("2_sugp2")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Level" unique_id=126155998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 5, 10773.25)
+use_collision = true
+size = Vector3(20, 10, 2.5)
+material = ExtResource("2_sugp2")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Level" unique_id=805890054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 10757)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 5, 5, 5, 0)
+depth = 10.0
+material = ExtResource("2_sugp2")
+
+[node name="Player" parent="." unique_id=263890549 instance=ExtResource("1_o5qli")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1121999823]
+
+[node name="MusicPlayer" parent="CanvasLayer" unique_id=467879737 instance=ExtResource("4_jyhfs")]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=603337064]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control" unique_id=1112123791]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel" unique_id=1752920024]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = SubResource("LabelSettings_jyhfs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="TextureRect" parent="CanvasLayer/Control" unique_id=346311486]
+texture_filter = 1
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 120.0
+grow_vertical = 0
+scale = Vector2(1.3, 1.3)
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, -50)
+texture = ExtResource("5_tbgi4")
+script = SubResource("GDScript_jyhfs")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/Panel2" unique_id=817547838]
+texture_filter = 2
+custom_minimum_size = Vector2(70, 10)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(1, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_jyhfs")
+
+[node name="Control" type="Control" parent="CanvasLayer/Control/Panel2" unique_id=1013221740]
+texture_filter = 2
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=272452587]
+texture_filter = 2
+layout_mode = 0
+offset_left = 117.692314
+offset_top = 93.84616
+offset_right = 157.69232
+offset_bottom = 135.84616
+text = "11"
+label_settings = SubResource("LabelSettings_tbgi4")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1466455500]
+texture_filter = 2
+layout_mode = 0
+offset_left = 129.23077
+offset_top = 69.23076
+offset_right = 169.23077
+offset_bottom = 97.23076
+text = "10"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=764444458]
+texture_filter = 2
+layout_mode = 0
+offset_left = 136.15385
+offset_top = 33.076904
+offset_right = 176.15385
+offset_bottom = 61.076904
+text = "9"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label4" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1834219319]
+texture_filter = 2
+layout_mode = 0
+offset_left = 113.84616
+offset_top = -4.61538
+offset_right = 153.84616
+offset_bottom = 23.38462
+text = "8"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label5" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1093856645]
+texture_filter = 2
+layout_mode = 0
+offset_left = 76.92308
+offset_top = -27.692299
+offset_right = 116.92308
+offset_bottom = 0.3077011
+text = "7"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label6" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1277794255]
+texture_filter = 2
+layout_mode = 0
+offset_left = 37.69231
+offset_top = -28.461538
+offset_right = 77.69231
+offset_bottom = -0.4615383
+text = "6"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label7" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1628531407]
+texture_filter = 2
+layout_mode = 0
+offset_left = 3.8461542
+offset_top = -12.307688
+offset_right = 43.846153
+offset_bottom = 15.692312
+text = "5"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label8" type="Label" parent="CanvasLayer/Control/Panel2/Control" unique_id=1956338317]
+texture_filter = 2
+layout_mode = 0
+offset_left = -18.46154
+offset_top = 23.846172
+offset_right = 21.53846
+offset_bottom = 51.846172
+text = "4"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Panel2" unique_id=1499624943]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.346153
+offset_top = 2.9230728
+offset_right = 16.653847
+offset_bottom = 51.92308
+grow_horizontal = 2
+grow_vertical = 2
+text = "CRANK IT SHINJI!"
+label_settings = SubResource("LabelSettings_tefeu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1529938196]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.5
+offset_top = -37.0
+offset_right = 260.5
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Click To Lock Mouse"
+label_settings = SubResource("LabelSettings_fdjtx")
+script = SubResource("GDScript_tbgi4")

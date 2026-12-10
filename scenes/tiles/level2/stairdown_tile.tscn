@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dph8qa3ve5p7p"]
+
+[ext_resource type="Material" uid="uid://cgpg6gg1f3dkd" path="res://assets/materials/tile2_material.tres" id="1_lclxj"]
+[ext_resource type="Texture2D" uid="uid://cr8elhqqaslpu" path="res://assets/textures/tiles/texture_09.svg" id="2_4btuj"]
+[ext_resource type="PackedScene" uid="uid://dgs52iggrxyek" path="res://scenes/props/decorations/lamp.tscn" id="3_nrio2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nrio2"]
+albedo_texture = ExtResource("2_4btuj")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_world_triplanar = true
+
+[node name="LongTile" type="Node3D" unique_id=668169966]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1044470774]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 10, -1, 0)
+use_collision = true
+size = Vector3(10, 2, 25)
+material = ExtResource("1_lclxj")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=773005440]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -10, -1, 0)
+use_collision = true
+size = Vector3(10, 2, 25)
+material = ExtResource("1_lclxj")
+
+[node name="StartNode" type="Node3D" parent="." unique_id=1867533910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.128, 15.335)
+
+[node name="EndNode" type="Node3D" parent="." unique_id=467034006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.16, -15.355)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=935264425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5.128, 12.835369)
+use_collision = true
+size = Vector3(10, 2, 5)
+material = ExtResource("1_lclxj")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1095772379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5.128, 12.835369)
+use_collision = true
+size = Vector3(10, 2, 5)
+material = ExtResource("1_lclxj")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1115464356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -7.160459, -12.854937)
+use_collision = true
+size = Vector3(10, 2, 5)
+material = ExtResource("1_lclxj")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1611858871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -7.160459, -12.854937)
+use_collision = true
+size = Vector3(10, 2, 5)
+material = ExtResource("1_lclxj")
+
+[node name="Outlines" type="Node3D" parent="." unique_id=1235553638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, 7.9000006)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Outlines" unique_id=1253129110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8748293, 5.216797)
+size = Vector3(11, 0.45, 5.5664063)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Outlines" unique_id=86799441]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, -4.2590265, -8.14492)
+size = Vector3(11, 0.45, 24.7)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Outlines" unique_id=1609367604]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, -5.8123264, -7.6549687)
+size = Vector3(10.5, 0.45, 24.7)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Outlines" unique_id=1142786827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3248291, 5.3392277)
+size = Vector3(10.5, 0.45000002, 4.8215456)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Outlines" unique_id=855678429]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -10.398037, -21.092657)
+size = Vector3(11, 0.45, 4.7026367)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Outlines" unique_id=1492423755]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -11.948038, -20.72028)
+size = Vector3(10.5, 0.45000002, 4.947394)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Outlines" unique_id=108520593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.8748293, 5.216797)
+size = Vector3(11, 0.45, 5.5664063)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Outlines" unique_id=1367781266]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -20, -4.2590265, -8.14492)
+size = Vector3(11, 0.45, 24.7)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Outlines" unique_id=730432784]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, -20, -5.8123264, -7.6549687)
+size = Vector3(10.5, 0.45, 24.7)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Outlines" unique_id=494495481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.3248291, 5.3392277)
+size = Vector3(10.5, 0.45000002, 4.8215456)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Outlines" unique_id=1556989211]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, -10.398037, -21.092657)
+size = Vector3(11, 0.45, 4.7026367)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Outlines" unique_id=2096163921]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, -11.948038, -20.72028)
+size = Vector3(10.5, 0.45000002, 4.947394)
+material = SubResource("StandardMaterial3D_nrio2")
+
+[node name="Decorations" type="Node3D" parent="." unique_id=1978601314]
+
+[node name="Lamp" parent="Decorations" unique_id=1764689938 instance=ExtResource("3_nrio2")]
+transform = Transform3D(-0.9659258, 0, 0.25881907, 0, 1, 0, -0.25881907, 0, -0.9659258, 14.61581, 6, 10.548819)
+
+[node name="Lamp2" parent="Decorations" unique_id=1703325803 instance=ExtResource("3_nrio2")]
+transform = Transform3D(0.9659258, 0, -0.25881916, 0, 1, 0, 0.25881916, 0, 0.9659258, -14.88419, 6, 10.548819)

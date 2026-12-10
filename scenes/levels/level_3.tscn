@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dkbd66hondg7x"]
+
+[ext_resource type="Script" uid="uid://btnjcbwng5cy4" path="res://scripts/levels/level_3.gd" id="1_44gv1"]
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="1_s1j21"]
+[ext_resource type="Material" uid="uid://di3oi37qmfkjk" path="res://assets/materials/tile3_material.tres" id="2_0ljxa"]
+[ext_resource type="Texture2D" uid="uid://byvnfey5m41sm" path="res://icon.svg" id="4_0qepi"]
+[ext_resource type="PackedScene" uid="uid://bhtyd10au28ty" path="res://scenes/enemies/waller.tscn" id="5_fmg3e"]
+
+[node name="Level3" type="Node3D" unique_id=1292024897]
+script = ExtResource("1_44gv1")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=153272635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = ExtResource("2_0ljxa")
+use_collision = true
+size = Vector3(20, 2, 20)
+material = ExtResource("1_s1j21")
+
+[node name="Node3D" type="Node3D" parent="CSGBox3D" unique_id=522342899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1172863988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+pixel_size = 0.07
+billboard = 1
+texture = ExtResource("4_0qepi")
+
+[node name="Waller" parent="." unique_id=141195626 instance=ExtResource("5_fmg3e")]

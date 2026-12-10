@@ -1,0 +1,331 @@
+[gd_scene format=3 uid="uid://b4o72cf3titfr"]
+
+[ext_resource type="Script" uid="uid://m4ps0ulxsryr" path="res://scripts/levels/boss_level.gd" id="1_6ojar"]
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="2_t3owr"]
+[ext_resource type="Material" uid="uid://cr8ssprf3jfnb" path="res://assets/materials/bsstile_material.tres" id="3_c84m3"]
+[ext_resource type="Texture2D" uid="uid://bos72cq1djd8h" path="res://assets/textures/safety_lines.jpg" id="4_c84m3"]
+[ext_resource type="PackedScene" uid="uid://dncwqkw372gyf" path="res://scenes/boss.tscn" id="4_t3owr"]
+[ext_resource type="Texture2D" uid="uid://ng1b8726v7y4" path="res://assets/textures/Vessel.png" id="6_ncp0k"]
+
+[sub_resource type="GDScript" id="GDScript_t3owr"]
+script/source = "extends Node3D
+
+
+@onready var label: Label = $SubViewport/Label
+
+@export var text_mat: StandardMaterial3D
+@export var line_mat: StandardMaterial3D
+@export var panel_width: float = 14.2
+@export var panel_height: float = 4
+@export var panel_count: float = 256.0
+@export var raw_radius: float = 576.0
+
+var radius := 4.0
+
+func generate_ring(_radius) -> void:
+	radius = _radius
+	panel_count = panel_count * _radius / raw_radius
+	var a := create_quads(0.0, text_mat, panel_count / 4.0, panel_width, panel_height * 3.0)
+	a.position.y = -2.0
+	
+	var tween := get_tree().create_tween()
+	tween.set_loops(-1)
+	tween.tween_property(text_mat, \"albedo_color\", text_mat.albedo_color, 1.0)
+	tween.tween_property(text_mat, \"albedo_color\", Color(1.0, 1.0, 1.0, 0.0), 2.0)
+	
+	var b := create_quads(0.01, line_mat, panel_count, panel_width, panel_height)
+	b.position.y = 8.0
+	b.transparency = 0.1
+	var c := create_quads(-0.01, line_mat, panel_count, panel_width, panel_height)
+	c.position.y = -4.0
+	c.transparency = 0.1
+
+func create_quads(spin_speed: float, mat: Material, _panel_count: int, p_width: float, p_height: float) -> MultiMeshInstance3D:
+	var quad := QuadMesh.new()
+
+	quad.size = Vector2(p_width, p_height)
+	quad.material = mat
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = quad
+	mm.instance_count = _panel_count
+	var multimesh := MultiMeshInstance3D.new()
+	add_child(multimesh)
+	multimesh.multimesh = mm
+	multimesh.set_meta(\"spin_speed\", spin_speed)
+	
+	_rebuild_ring(multimesh, p_height, radius, _panel_count)
+	return multimesh
+
+func _rebuild_ring(multimesh: MultiMeshInstance3D, p_height: float, _radius: float, _panel_count: int) -> void:
+	if multimesh.multimesh == null:
+		return
+	multimesh.multimesh.instance_count = _panel_count
+
+	for i in range(_panel_count):
+		var angle := (TAU / float(_panel_count)) * float(i)
+		var pos := Vector3(cos(angle) * _radius, p_height * 0.5, sin(angle) * _radius)
+
+		# Start with a vertical transform, then yaw around Y so it faces the center (or outward)
+		var t := Transform3D.IDENTITY
+		var yaw := -angle - (PI * 0.5)
+		t.basis = Basis(Vector3.UP, yaw)
+		t.origin = pos
+
+		multimesh.multimesh.set_instance_transform(i, t)
+
+func _process(delta: float) -> void:
+	for child in get_children():
+		if not child.has_meta(\"spin_speed\"): continue
+		var spin_speed = child.get_meta(\"spin_speed\")
+		child.rotate_y(spin_speed * delta)
+"
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t3owr"]
+viewport_path = NodePath("OuterRing/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c84m3"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(3.2944162, 3.2944162, 3.2944162, 1)
+albedo_texture = SubResource("ViewportTexture_t3owr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t3owr"]
+albedo_color = Color(1.5720325, 1.5720325, 1.5720325, 1)
+albedo_texture = ExtResource("4_c84m3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ox0n"]
+font_size = 80
+
+[sub_resource type="Shader" id="Shader_c84m3"]
+code = "shader_type canvas_item;
+
+void vertex() {
+	COLOR = vec4(1.0, 0.0, 0.0, TEXTURE_PIXEL_SIZE.y - VERTEX.y * 0.015);
+}
+
+void fragment() {
+	//COLOR = vec4(1.0, 0.0, 0.0, TEXTURE_PIXEL_SIZE.y - VERTEX.y * 0.01);
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t3owr"]
+shader = SubResource("Shader_c84m3")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fdjtx"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ox0n"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c84m3"]
+font_size = 20
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BossLevel" type="Node3D" unique_id=1292024897]
+script = ExtResource("1_6ojar")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1541758875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, 0)
+use_collision = true
+radius = 16.0
+sides = 12
+material = ExtResource("2_t3owr")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=1047122486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+use_collision = true
+radius = 17.0
+height = 0.24
+sides = 12
+material = ExtResource("3_c84m3")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=1748377468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+use_collision = true
+radius = 16.5
+height = 2.1
+sides = 12
+material = ExtResource("3_c84m3")
+
+[node name="Boss" parent="." unique_id=2115394725 instance=ExtResource("4_t3owr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="OuterRing" type="Node3D" parent="." unique_id=241400481]
+script = SubResource("GDScript_t3owr")
+text_mat = SubResource("StandardMaterial3D_c84m3")
+line_mat = SubResource("StandardMaterial3D_t3owr")
+
+[node name="SubViewport" type="SubViewport" parent="OuterRing" unique_id=1209218359]
+transparent_bg = true
+
+[node name="Label" type="Label" parent="OuterRing/SubViewport" unique_id=650541106]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Danger Zone"
+label_settings = SubResource("LabelSettings_0ox0n")
+
+[node name="Tiles" type="Node3D" parent="." unique_id=1629734788]
+
+[node name="Control" type="Control" parent="." unique_id=958396904]
+modulate = Color(1, 1, 1, 0.007843138)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RedOutline" type="Control" parent="Control" unique_id=590636549]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="Control/RedOutline" unique_id=822186202]
+material = SubResource("ShaderMaterial_t3owr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel2" type="Panel" parent="Control/RedOutline" unique_id=1761296359]
+material = SubResource("ShaderMaterial_t3owr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1153.0
+offset_bottom = 1153.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5707964
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="Control/RedOutline" unique_id=1908141617]
+material = SubResource("ShaderMaterial_t3owr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_top = 648.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -3.1415927
+mouse_filter = 2
+
+[node name="Panel4" type="Panel" parent="Control/RedOutline" unique_id=232891498]
+material = SubResource("ShaderMaterial_t3owr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -4.712389
+mouse_filter = 2
+
+[node name="Indicator" type="Label" parent="." unique_id=1385299564]
+custom_minimum_size = Vector2(100, 150)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+text = "Hello"
+label_settings = SubResource("LabelSettings_fdjtx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=58103565]
+layer = 390
+visible = false
+
+[node name="Panel" type="Panel" parent="EndScreen" unique_id=486375788]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ox0n")
+
+[node name="Label" type="Label" parent="EndScreen/Panel" unique_id=875716528]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -286.5
+offset_top = -153.5
+offset_right = 286.5
+offset_bottom = 153.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -75)
+text = "You Won!
+
+
+Thanks so much for playing my game.
+And sorry the game was very unpolished since i had Final Exams.
+I hope you had a great time playing this Game.
+
+Thanks Again for playing!
+
+
+Created by \"Vessel\""
+label_settings = SubResource("LabelSettings_c84m3")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="EndScreen/Panel" unique_id=925074214]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 180)
+texture = ExtResource("6_ncp0k")
+expand_mode = 1

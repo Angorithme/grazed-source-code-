@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://clmlslfiofoam"]
+
+[ext_resource type="Material" uid="uid://cr8ssprf3jfnb" path="res://assets/materials/bsstile_material.tres" id="1_c4ocf"]
+[ext_resource type="PackedScene" uid="uid://dgs52iggrxyek" path="res://scenes/props/decorations/lamp.tscn" id="2_lmrv6"]
+[ext_resource type="PackedScene" uid="uid://bglubot2km37m" path="res://scenes/props/decorations/drawer.tscn" id="3_ma0ef"]
+
+[node name="Tile" type="Node3D" unique_id=188403639]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=597733846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(10, 2, 10)
+material = ExtResource("1_c4ocf")
+
+[node name="Decorations" type="Node3D" parent="." unique_id=762101441]
+
+[node name="Lamp" parent="Decorations" unique_id=1764689938 instance=ExtResource("2_lmrv6")]
+transform = Transform3D(0.9659257, 0, -0.25881898, 0, 1, 0, 0.25881898, 0, 0.9659257, -4, 0, -2.5)
+
+[node name="Lamp2" parent="Decorations" unique_id=379385042 instance=ExtResource("2_lmrv6")]
+transform = Transform3D(-0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071067, 4, 0, 2.5)
+
+[node name="Drawer" parent="Decorations" unique_id=1775453718 instance=ExtResource("3_ma0ef")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -3.5, 0, 2.5)
+
+[node name="Drawer2" parent="Decorations" unique_id=385405534 instance=ExtResource("3_ma0ef")]
+transform = Transform3D(0.25881898, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881898, 3, 0, -3)

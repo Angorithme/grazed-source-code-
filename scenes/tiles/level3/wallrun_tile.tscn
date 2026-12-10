@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dh2ul8waeprpa"]
+
+[ext_resource type="Material" uid="uid://di3oi37qmfkjk" path="res://assets/materials/tile3_material.tres" id="1_wwjo5"]
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="2_kepdf"]
+[ext_resource type="Material" uid="uid://cr8ssprf3jfnb" path="res://assets/materials/bsstile_material.tres" id="3_kepdf"]
+
+[node name="LongTile" type="Node3D" unique_id=668169966]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1044470774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -1, 0)
+material_override = ExtResource("1_wwjo5")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_kepdf")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=156178016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = ExtResource("1_wwjo5")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_kepdf")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=967714323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -1, 0)
+material_override = ExtResource("1_wwjo5")
+use_collision = true
+size = Vector3(5, 2, 30)
+material = ExtResource("2_kepdf")
+
+[node name="StartNode" type="Node3D" parent="." unique_id=1867533910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+
+[node name="EndNode" type="Node3D" parent="." unique_id=467034006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+
+[node name="Outlines" type="Node3D" parent="." unique_id=1779204041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Outlines" unique_id=257363396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.2275, 0)
+size = Vector3(21, 0.45, 31)
+material = ExtResource("3_kepdf")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Outlines" unique_id=1462641290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -1.7774999, 0)
+size = Vector3(20.5, 0.45, 30.5)
+material = ExtResource("3_kepdf")

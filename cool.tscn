@@ -1,0 +1,384 @@
+[gd_scene format=3 uid="uid://bp75byn14vnb"]
+
+[ext_resource type="Material" uid="uid://c8twngysdjr1g" path="res://assets/materials/tile1_material.tres" id="1_hr600"]
+[ext_resource type="Script" path="res://scripts/generation/level_1.gd" id="2_ii0m2"]
+[ext_resource type="PackedScene" uid="uid://df26xfrqpjtln" path="res://scenes/tiles/level1/long_tile.tscn" id="3_47cq0"]
+[ext_resource type="Material" uid="uid://ccorqy2uac4fd" path="res://assets/materials/skybox/angry_skybox.tres" id="4_o8h4k"]
+[ext_resource type="PackedScene" uid="uid://kvv3rr7phtwv" path="res://scenes/player.tscn" id="5_q5mh2"]
+
+[sub_resource type="Sky" id="Sky_3vyb7"]
+sky_material = ExtResource("4_o8h4k")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_3vyb7")
+glow_enabled = true
+
+[sub_resource type="GDScript" id="GDScript_sugp2"]
+script/source = "extends CSGBox3D
+#
+#var player: Player
+#
+#func _ready() -> void:
+	#player = get_tree().current_scene.get_node(\"Player\")
+#
+#func _process(delta: float) -> void:
+	#var pos = Vector3(
+		#round(player.position.x / 5.0) * 5.0,
+		#position.y,
+		#round(player.position.z / 5.0) * 5.0 )
+	#position = pos
+"
+
+[node name="Main" type="Node3D" unique_id=1810922371]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=941455123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(10, 2, 10)
+material = ExtResource("1_hr600")
+
+[node name="Node3D" type="Node3D" parent="CSGBox3D" unique_id=113037574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
+script = ExtResource("2_ii0m2")
+
+[node name="LongTile" parent="CSGBox3D/Node3D" unique_id=668169966 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -30)
+
+[node name="_Node3D_2" parent="CSGBox3D/Node3D" unique_id=513525398 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_3" parent="CSGBox3D/Node3D" unique_id=2023974820 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_4" parent="CSGBox3D/Node3D" unique_id=1367661398 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_5" parent="CSGBox3D/Node3D" unique_id=311732178 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_6" parent="CSGBox3D/Node3D" unique_id=1690879565 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_7" parent="CSGBox3D/Node3D" unique_id=148324414 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_8" parent="CSGBox3D/Node3D" unique_id=2074519005 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_9" parent="CSGBox3D/Node3D" unique_id=425542076 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_10" parent="CSGBox3D/Node3D" unique_id=347459640 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_11" parent="CSGBox3D/Node3D" unique_id=1396378586 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_12" parent="CSGBox3D/Node3D" unique_id=1048339708 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_13" parent="CSGBox3D/Node3D" unique_id=206085759 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_14" parent="CSGBox3D/Node3D" unique_id=1763225145 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_15" parent="CSGBox3D/Node3D" unique_id=844930085 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_16" parent="CSGBox3D/Node3D" unique_id=211926488 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_17" parent="CSGBox3D/Node3D" unique_id=421957271 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_18" parent="CSGBox3D/Node3D" unique_id=1094291184 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_19" parent="CSGBox3D/Node3D" unique_id=1024758975 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_20" parent="CSGBox3D/Node3D" unique_id=865211398 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_21" parent="CSGBox3D/Node3D" unique_id=1353772782 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_22" parent="CSGBox3D/Node3D" unique_id=288844389 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_23" parent="CSGBox3D/Node3D" unique_id=386261185 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_24" parent="CSGBox3D/Node3D" unique_id=786379681 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_25" parent="CSGBox3D/Node3D" unique_id=2006393212 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_26" parent="CSGBox3D/Node3D" unique_id=2045086894 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_27" parent="CSGBox3D/Node3D" unique_id=192367704 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_28" parent="CSGBox3D/Node3D" unique_id=1223145315 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_29" parent="CSGBox3D/Node3D" unique_id=1040988700 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_30" parent="CSGBox3D/Node3D" unique_id=1726568938 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_31" parent="CSGBox3D/Node3D" unique_id=653067367 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_32" parent="CSGBox3D/Node3D" unique_id=1810396040 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_33" parent="CSGBox3D/Node3D" unique_id=1091059663 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_34" parent="CSGBox3D/Node3D" unique_id=1981788102 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_35" parent="CSGBox3D/Node3D" unique_id=560338840 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_36" parent="CSGBox3D/Node3D" unique_id=342140915 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_37" parent="CSGBox3D/Node3D" unique_id=209803701 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_38" parent="CSGBox3D/Node3D" unique_id=1690575468 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_39" parent="CSGBox3D/Node3D" unique_id=1880828451 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_40" parent="CSGBox3D/Node3D" unique_id=1703533976 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_41" parent="CSGBox3D/Node3D" unique_id=574150538 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_42" parent="CSGBox3D/Node3D" unique_id=1712177256 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_43" parent="CSGBox3D/Node3D" unique_id=1875575507 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_44" parent="CSGBox3D/Node3D" unique_id=1392990425 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_45" parent="CSGBox3D/Node3D" unique_id=680342556 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_46" parent="CSGBox3D/Node3D" unique_id=934138534 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_47" parent="CSGBox3D/Node3D" unique_id=1205900988 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_48" parent="CSGBox3D/Node3D" unique_id=818569648 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_49" parent="CSGBox3D/Node3D" unique_id=7310296 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_50" parent="CSGBox3D/Node3D" unique_id=1188399515 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_51" parent="CSGBox3D/Node3D" unique_id=1628308401 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_52" parent="CSGBox3D/Node3D" unique_id=814867545 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_53" parent="CSGBox3D/Node3D" unique_id=1728856820 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_54" parent="CSGBox3D/Node3D" unique_id=1259103662 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_55" parent="CSGBox3D/Node3D" unique_id=1489903718 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_56" parent="CSGBox3D/Node3D" unique_id=407593245 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_57" parent="CSGBox3D/Node3D" unique_id=1950046405 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_58" parent="CSGBox3D/Node3D" unique_id=1675974769 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_59" parent="CSGBox3D/Node3D" unique_id=1527272765 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_60" parent="CSGBox3D/Node3D" unique_id=41114111 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_61" parent="CSGBox3D/Node3D" unique_id=489109902 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_62" parent="CSGBox3D/Node3D" unique_id=1544051173 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_63" parent="CSGBox3D/Node3D" unique_id=1733721502 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_64" parent="CSGBox3D/Node3D" unique_id=1388123523 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_65" parent="CSGBox3D/Node3D" unique_id=1147411939 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_66" parent="CSGBox3D/Node3D" unique_id=1096943491 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_67" parent="CSGBox3D/Node3D" unique_id=596854018 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_68" parent="CSGBox3D/Node3D" unique_id=1990962329 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_69" parent="CSGBox3D/Node3D" unique_id=1686468171 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_70" parent="CSGBox3D/Node3D" unique_id=836708933 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_71" parent="CSGBox3D/Node3D" unique_id=2063480781 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_72" parent="CSGBox3D/Node3D" unique_id=426799519 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_73" parent="CSGBox3D/Node3D" unique_id=1299531748 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_74" parent="CSGBox3D/Node3D" unique_id=1032383180 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_75" parent="CSGBox3D/Node3D" unique_id=1800401134 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_76" parent="CSGBox3D/Node3D" unique_id=597683673 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_77" parent="CSGBox3D/Node3D" unique_id=2003628867 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_78" parent="CSGBox3D/Node3D" unique_id=1334443353 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_79" parent="CSGBox3D/Node3D" unique_id=392433946 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_80" parent="CSGBox3D/Node3D" unique_id=1640048084 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_81" parent="CSGBox3D/Node3D" unique_id=1607016103 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_82" parent="CSGBox3D/Node3D" unique_id=316090206 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_83" parent="CSGBox3D/Node3D" unique_id=1549456676 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_84" parent="CSGBox3D/Node3D" unique_id=326496695 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_85" parent="CSGBox3D/Node3D" unique_id=1954937164 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_86" parent="CSGBox3D/Node3D" unique_id=31098317 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_87" parent="CSGBox3D/Node3D" unique_id=520669999 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_88" parent="CSGBox3D/Node3D" unique_id=566011949 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_89" parent="CSGBox3D/Node3D" unique_id=381089167 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_90" parent="CSGBox3D/Node3D" unique_id=17663169 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_91" parent="CSGBox3D/Node3D" unique_id=883878750 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_92" parent="CSGBox3D/Node3D" unique_id=361673159 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_93" parent="CSGBox3D/Node3D" unique_id=280898807 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_94" parent="CSGBox3D/Node3D" unique_id=1564606544 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_95" parent="CSGBox3D/Node3D" unique_id=880837424 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_96" parent="CSGBox3D/Node3D" unique_id=1979922628 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_97" parent="CSGBox3D/Node3D" unique_id=1394488132 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_98" parent="CSGBox3D/Node3D" unique_id=748532957 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_99" parent="CSGBox3D/Node3D" unique_id=1891674981 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="_Node3D_100" parent="CSGBox3D/Node3D" unique_id=616861281 instance=ExtResource("3_47cq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1468794997]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=963544681]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Level" type="Node" parent="." unique_id=1868434855]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level" unique_id=320719625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 10757)
+use_collision = true
+size = Vector3(200, 2, 200)
+material = ExtResource("1_hr600")
+script = SubResource("GDScript_sugp2")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Level" unique_id=119628576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 5, 10768.25)
+use_collision = true
+size = Vector3(20, 10, 2.5)
+material = ExtResource("1_hr600")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Level" unique_id=126155998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 5, 10773.25)
+use_collision = true
+size = Vector3(20, 10, 2.5)
+material = ExtResource("1_hr600")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Level" unique_id=805890054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 10757)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 5, 5, 5, 0)
+depth = 10.0
+material = ExtResource("1_hr600")
+
+[node name="Player" parent="." unique_id=263890549 instance=ExtResource("5_q5mh2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.849412e-05, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1121999823]

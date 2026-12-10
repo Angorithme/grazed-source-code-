@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://dwdc1gutqravh"]
+
+[ext_resource type="Material" uid="uid://cgpg6gg1f3dkd" path="res://assets/materials/tile2_material.tres" id="1_mo3ui"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdjtx"]
+albedo_color = Color(0.5409458, 0.13022208, 0.050586253, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tvi7d"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(2, 1.9, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjplr"]
+albedo_color = Color(0.5409458, 0.13022208, 0.050586253, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixndj"]
+material = SubResource("StandardMaterial3D_rjplr")
+size = Vector3(1.6, 2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o4naq"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(1.5, 2, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7pe2v"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grbs8"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(1.3, 2, 1.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ox0n"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(1, 1.9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rjplr"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(0.9, 1.7, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8yua4"]
+material = SubResource("StandardMaterial3D_fdjtx")
+size = Vector3(0.7, 2, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fdjtx"]
+material = ExtResource("1_mo3ui")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rdxhy"]
+material = ExtResource("1_mo3ui")
+size = Vector3(2, 2, 2)
+
+[node name="Tree" type="Node3D" unique_id=1144511142]
+
+[node name="Bark" type="Node3D" parent="." unique_id=1126209080]
+
+[node name="CSGBox3D" type="MeshInstance3D" parent="Bark" unique_id=1102645713]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
+mesh = SubResource("BoxMesh_tvi7d")
+
+[node name="CSGBox3D2" type="MeshInstance3D" parent="Bark" unique_id=1499610457]
+transform = Transform3D(0.96505857, -0.042368833, -0.25858667, 0.070902064, 0.99225116, 0.102032006, 0.25225994, -0.116801165, 0.9605845, -0.033590317, 1.3, -0.1549922)
+mesh = SubResource("BoxMesh_ixndj")
+
+[node name="CSGBox3D3" type="MeshInstance3D" parent="Bark" unique_id=730390105]
+transform = Transform3D(0.1836585, 0, 0.9829902, 0, 0.99999994, 0, -0.9829902, 0, 0.1836585, -0.1335907, 3.2000003, -0.28611284)
+mesh = SubResource("BoxMesh_o4naq")
+
+[node name="CSGBox3D4" type="MeshInstance3D" parent="Bark" unique_id=823378855]
+transform = Transform3D(0.18514751, 0.023959903, 0.9824187, 0.059789494, 0.99757606, -0.035597567, -0.98089045, 0.0653291, 0.1832662, -0.12427807, 5.1535025, -0.23014826)
+mesh = SubResource("BoxMesh_7pe2v")
+
+[node name="CSGBox3D5" type="MeshInstance3D" parent="Bark" unique_id=1051520443]
+transform = Transform3D(0.18514751, 0.023959903, 0.9824187, 0.059789494, 0.99757606, -0.035597567, -0.98089045, 0.0653291, 0.1832662, -0.06444931, 7.0535026, -0.12609905)
+mesh = SubResource("BoxMesh_grbs8")
+
+[node name="CSGBox3D6" type="MeshInstance3D" parent="Bark" unique_id=1410093861]
+transform = Transform3D(0.19355477, 0.23193061, 0.9532811, -0.2103916, 0.95886296, -0.19057073, -0.9582653, -0.1636764, 0.23438878, 0.3123579, 8.557616, -0.3097314)
+mesh = SubResource("BoxMesh_0ox0n")
+
+[node name="CSGBox3D9" type="MeshInstance3D" parent="Bark" unique_id=99996569]
+transform = Transform3D(0.28035223, -0.3197512, 0.9050756, -0.16216479, 0.9135581, 0.37297943, -0.9461003, -0.25133702, 0.20426582, -0.48764133, 8.557616, -0.3097314)
+mesh = SubResource("BoxMesh_0ox0n")
+
+[node name="CSGBox3D7" type="MeshInstance3D" parent="Bark" unique_id=1440676277]
+transform = Transform3D(0.1548127, 0.3602869, 0.91990554, -0.37780333, 0.88194734, -0.28183913, -0.9128517, -0.30391103, 0.27265432, 0.7645025, 9.885795, -0.6716857)
+mesh = SubResource("BoxMesh_rjplr")
+
+[node name="CSGBox3D10" type="MeshInstance3D" parent="Bark" unique_id=456859894]
+transform = Transform3D(0.9060315, -0.3130714, -0.28476962, 0.36195725, 0.9219119, 0.13807657, 0.2193046, -0.228176, 0.9485994, -0.98697186, 9.885795, -0.72390383)
+mesh = SubResource("BoxMesh_rjplr")
+
+[node name="CSGBox3D8" type="MeshInstance3D" parent="Bark" unique_id=133829605]
+transform = Transform3D(-0.054829936, 0.7529912, 0.65574193, -0.6270708, 0.4851001, -0.6094751, -0.7770305, -0.44461405, 0.4455809, 1.5645027, 10.885794, -1.1716857)
+mesh = SubResource("BoxMesh_8yua4")
+
+[node name="CSGBox3D12" type="MeshInstance3D" parent="Bark" unique_id=1738656339]
+transform = Transform3D(0.54073197, -0.048263006, -0.83980936, -0.41402036, 0.85378927, -0.3156436, 0.7322544, 0.5183766, 0.4416893, -0.006319046, 8.4777775, 0.40018898)
+mesh = SubResource("BoxMesh_0ox0n")
+
+[node name="CSGBox3D13" type="MeshInstance3D" parent="Bark" unique_id=294947218]
+transform = Transform3D(0.5360144, -0.03986373, -0.843267, -0.56032604, 0.73033893, -0.3906908, 0.6314455, 0.6819203, 0.36913547, -0.070093155, 9.611709, 1.2999868)
+mesh = SubResource("BoxMesh_rjplr")
+
+[node name="CSGBox3D14" type="MeshInstance3D" parent="Bark" unique_id=367143812]
+transform = Transform3D(0.5882141, -0.21805547, -0.7787529, -0.7378757, 0.24939376, -0.62716985, 0.33097434, 0.9435328, -0.01420112, -0.2822256, 10.339717, 2.4467223)
+mesh = SubResource("BoxMesh_8yua4")
+
+[node name="CSGBox3D11" type="MeshInstance3D" parent="Bark" unique_id=78747359]
+transform = Transform3D(0.8879007, -0.25929934, -0.37999523, 0.4330128, 0.7499999, 0.5, 0.15534684, -0.608493, 0.7782053, -1.4354973, 11.185794, -1.3447151)
+mesh = SubResource("BoxMesh_8yua4")
+
+[node name="Leafs" type="Node3D" parent="." unique_id=614455757]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Leafs" unique_id=60242087]
+transform = Transform3D(0.95265764, -0.30404508, 0, 0.07089571, 0.22213593, -0.9724348, 0.295664, 0.92639744, 0.23317498, -1.3999996, 11.900001, -0.7000001)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Leafs" unique_id=1540402202]
+transform = Transform3D(0.9526576, -0.30404505, -7.245204e-09, 0.20922947, 0.655574, -0.72556573, 0.22060467, 0.69121563, 0.6881528, -1.3999996, 10.400001, -0.7000001)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Leafs" unique_id=35973665]
+transform = Transform3D(0.9526576, -0.30404505, -7.245204e-09, 0.20922947, 0.655574, -0.72556573, 0.22060467, 0.69121563, 0.6881528, 1.8000002, 11.6, -0.7000001)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Leafs" unique_id=495322255]
+transform = Transform3D(0.7317543, 0.16286871, -0.6618225, -0.3882082, 0.8977204, -0.20830753, 0.5602049, 0.40935493, 0.72013795, 0.40000057, 11.6, 0.39999992)
+mesh = SubResource("BoxMesh_rdxhy")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Leafs" unique_id=2074429373]
+transform = Transform3D(0.878755, -0.4294663, -0.20820284, 0.3995218, 0.90056324, -0.17137074, 0.26109773, 0.067411095, 0.96295565, 1.8000002, 10.5, -1.6000001)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Leafs" unique_id=2007700659]
+transform = Transform3D(-0.014625788, -0.9848383, 0.17285673, 0.46164942, -0.15999763, -0.872514, 0.8869419, 0.06703781, 0.4569899, 0.10000038, 11.6, -2.5000002)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Leafs" unique_id=698332591]
+transform = Transform3D(0.9526576, -0.30404505, -7.245204e-09, 0.20922947, 0.655574, -0.72556573, 0.22060467, 0.69121563, 0.6881528, -0.09999943, 11.6, 2.5)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Leafs" unique_id=523623312]
+transform = Transform3D(0.84127694, -0.50804824, 0.1847702, 0.53541076, 0.7357559, -0.414727, 0.07475558, 0.44782805, 0.89098907, -0.29999924, 11.6, 3.7247095)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Leafs" unique_id=1175237851]
+transform = Transform3D(0.97333705, -0.20713176, -0.09854515, -0.19220546, -0.5020229, -0.84322596, 0.12518705, 0.83968395, -0.5284495, -1.3578682, 14.901409, -0.015155643)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D33" type="MeshInstance3D" parent="Leafs" unique_id=1857207125]
+transform = Transform3D(0.97333705, -0.20713176, -0.09854515, -0.19220546, -0.5020229, -0.84322596, 0.12518705, 0.83968395, -0.5284495, -1.3578682, 14.401409, -2.2151556)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Leafs" unique_id=259427629]
+transform = Transform3D(0.9366839, -0.3133496, -0.15631737, 0.06322479, 0.59039474, -0.80463445, 0.3444208, 0.74380493, 0.57282466, 1.578906, 14.477804, -2.065989)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D30" type="MeshInstance3D" parent="Leafs" unique_id=396529977]
+transform = Transform3D(0.78529936, -0.6155339, 0.06650297, 0.6058849, 0.7419819, -0.28699526, 0.12731117, 0.26567018, 0.95562077, 2.3789063, 12.477804, -2.065989)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D31" type="MeshInstance3D" parent="Leafs" unique_id=1507147656]
+transform = Transform3D(0.06314318, -0.8057872, -0.588829, 0.8918386, 0.31036544, -0.32908526, 0.4479248, -0.50436103, 0.7382298, 0.67890644, 12.477804, -3.3659892)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Leafs" unique_id=1977019132]
+transform = Transform3D(0.10504386, -0.9893441, 0.100816146, -0.3160684, -0.12933406, -0.9398794, 0.94290334, 0.06686366, -0.32628644, -0.0394125, 15.940592, -1.6770142)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Leafs" unique_id=970696460]
+transform = Transform3D(-0.4562639, -0.88590467, 0.08364174, 0.2699458, -0.048234344, 0.96166664, -0.84791046, 0.46135247, 0.2611539, -0.6988983, 14.389012, 2.22648)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Leafs" unique_id=1187493334]
+transform = Transform3D(-0.51371986, -0.2717112, -0.81379664, -0.06365782, -0.9338414, 0.3519768, -0.85559314, 0.23262194, 0.46243653, 0.049266815, 16.322872, -0.7248645)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Leafs" unique_id=1604107198]
+transform = Transform3D(-0.97117686, 0.14972326, -0.1854682, -0.20175996, -0.10204725, 0.9741044, 0.12691942, 0.9834476, 0.12931404, 0.83125687, 14.60792, 0.44022638)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="Leafs" unique_id=1273618419]
+transform = Transform3D(0.38953745, 0.69013005, 0.6099027, 0.5163194, 0.38473466, -0.76511014, -0.7626762, 0.6129436, -0.20645893, 0.38138008, 13.407645, 2.4025974)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="Leafs" unique_id=374741035]
+transform = Transform3D(0.21117285, -0.3799951, 0.9005609, 0.7618027, 0.6412514, 0.0919432, -0.61242414, 0.6666335, 0.42489636, 0.66741943, 13.097197, -1.1795539)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="Leafs" unique_id=1196064339]
+transform = Transform3D(0.5156761, 0.3877507, -0.7640204, 0.0704547, 0.86952, 0.48884654, 0.85388154, -0.3059153, 0.4210721, 2.33645, 12.085744, 1.4844044)
+mesh = SubResource("BoxMesh_rdxhy")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="Leafs" unique_id=1996869003]
+transform = Transform3D(-0.9938475, 0.0094362125, 0.110355526, 0.09003765, 0.64908516, 0.7553689, -0.064502135, 0.7606575, -0.64594114, 3.6639462, 14.018968, -0.44836116)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="Leafs" unique_id=435247086]
+transform = Transform3D(0.60533875, 0.7082178, 0.36330822, -0.2845071, 0.6187987, -0.73221874, -0.74338484, 0.33987662, 0.5760758, 2.6684322, 13.862519, 1.5391077)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="Leafs" unique_id=1553588887]
+transform = Transform3D(0.49654183, -0.23102164, 0.8367051, 0.010958502, 0.965523, 0.2600863, -0.8679438, -0.119974464, 0.4819544, 3.2112298, 11.84553, -0.51188135)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="Leafs" unique_id=1165880659]
+transform = Transform3D(0.8735293, 0.1828443, -0.451125, 0.07045469, 0.86952, 0.48884654, 0.48164508, -0.45880574, 0.7466693, -2.8943748, 12.085744, 1.6714208)
+mesh = SubResource("BoxMesh_rdxhy")
+
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="Leafs" unique_id=737956779]
+transform = Transform3D(-0.8929482, 0.38850075, -0.22739989, 0.090037644, 0.64908516, 0.7553689, 0.44106326, 0.6540306, -0.61457914, -2.711112, 14.018968, -0.6661515)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="Leafs" unique_id=2082260000]
+transform = Transform3D(0.15254638, 0.783273, 0.6026721, -0.2845072, 0.6187987, -0.7322188, -0.94645965, -0.059767127, 0.3172422, -2.5795174, 13.862519, 1.552804)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="Leafs" unique_id=411441259]
+transform = Transform3D(-0.003954172, -0.26005784, 0.96558505, 0.010958502, 0.965523, 0.2600863, -0.9999323, 0.0116099045, -0.0009678006, -3.1349363, 11.84553, -0.4948032)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D32" type="MeshInstance3D" parent="Leafs" unique_id=1302057973]
+transform = Transform3D(0.57721055, -0.7523116, 0.317577, 0.25057513, 0.53331757, 0.80795074, -0.7772004, -0.38678044, 0.49634734, -1.8349361, 12.045529, -2.4948032)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="Leafs" unique_id=1163596929]
+transform = Transform3D(0.6027022, -0.03275934, 0.7972936, 0.6876308, -0.48561963, -0.5397575, 0.40486348, 0.8735563, -0.2701577, -0.8671694, 13.114963, 0.41879794)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Leafs" unique_id=1253750049]
+transform = Transform3D(0.90213126, -0.38300842, 0.1986543, 0.29267818, 0.20493728, -0.9339915, 0.31701505, 0.90072453, 0.29697856, 0.01837635, 11.480199, 2.6828675)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Leafs" unique_id=1350812063]
+transform = Transform3D(0.8781632, 0.4594384, -0.13321279, -0.44550306, 0.88691974, 0.122065715, 0.1742308, -0.047846958, 0.9835418, 1.3000002, 11.900001, 2.9247093)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Leafs" unique_id=1080390480]
+transform = Transform3D(0.9526576, -0.30404505, -7.245204e-09, 0.20922947, 0.655574, -0.72556573, 0.22060467, 0.69121563, 0.6881528, -0.5999994, 10.3, 2.5)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Leafs" unique_id=1238721474]
+transform = Transform3D(0.9526576, -0.30404505, -7.245204e-09, 0.20922947, 0.655574, -0.72556573, 0.22060467, 0.69121563, 0.6881528, 0.8000002, 10.3, 2.1)
+mesh = SubResource("BoxMesh_fdjtx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=155675969]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 5.2000003, 0)
+visible = false
+use_collision = true
+size = Vector3(1.8, 10, 1.8)

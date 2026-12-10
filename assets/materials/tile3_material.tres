@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://di3oi37qmfkjk"]
+
+[ext_resource type="Texture2D" uid="uid://cr8elhqqaslpu" path="res://assets/textures/tiles/texture_09.svg" id="1_kijua"]
+
+[resource]
+albedo_color = Color(2.9673564, 1.2384884, 0.9714275, 1)
+albedo_texture = ExtResource("1_kijua")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_world_triplanar = true

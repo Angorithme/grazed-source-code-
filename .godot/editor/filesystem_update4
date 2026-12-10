@@ -1,0 +1,5 @@
+res://scenes/main.tscn
+res://scripts/shaders/skybox.gdshader
+res://scripts/boss.gd
+res://scripts/globals/game_manager.gd
+res://scenes/boss.tscn

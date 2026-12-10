@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dncwqkw372gyf"]
+
+[ext_resource type="Script" uid="uid://cjcc7cwwnisup" path="res://scripts/boss.gd" id="1_dlmty"]
+[ext_resource type="Texture2D" uid="uid://byvnfey5m41sm" path="res://icon.svg" id="2_neq0i"]
+[ext_resource type="AudioStream" uid="uid://2vieaaqrssvs" path="res://assets/audio/boss/orb.mp3" id="3_jncid"]
+[ext_resource type="AudioStream" uid="uid://cgulh7raxkf5f" path="res://assets/audio/boss/enraged.mp3" id="4_r3bxh"]
+[ext_resource type="AudioStream" uid="uid://bang7hfutp0mr" path="res://assets/audio/boss/scared.mp3" id="5_wqpjq"]
+[ext_resource type="AudioStream" uid="uid://by6k5u5dymkg6" path="res://assets/audio/boss/roar.mp3" id="6_wqpjq"]
+[ext_resource type="AudioStream" uid="uid://cpt4nn51edlb" path="res://assets/audio/boss/wood-breaking.mp3" id="8_2avx2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_0ox0n"]
+radius = 7.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qnbj4"]
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(2.454227, 2.454227, 2.454227, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ox0n"]
+material = SubResource("StandardMaterial3D_qnbj4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ox0n"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdjtx"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0ox0n"]
+material = SubResource("StandardMaterial3D_fdjtx")
+radius = 10.0
+height = 20.0
+radial_segments = 16
+rings = 8
+
+[node name="Boss" type="Node3D" unique_id=2101816702]
+script = ExtResource("1_dlmty")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=2104821061]
+pixel_size = 0.1
+billboard = 1
+double_sided = false
+texture_filter = 0
+texture = ExtResource("2_neq0i")
+
+[node name="Points" type="Node3D" parent="." unique_id=850923129]
+
+[node name="Node3D" type="Node3D" parent="Points" unique_id=404368597]
+
+[node name="Node3D2" type="Node3D" parent="Points" unique_id=500432734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+
+[node name="Node3D3" type="Node3D" parent="Points" unique_id=913918814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 5)
+
+[node name="Node3D4" type="Node3D" parent="Points" unique_id=1661442912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="Node3D5" type="Node3D" parent="Points" unique_id=1964301521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=247516706]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=784328616]
+shape = SubResource("SphereShape3D_0ox0n")
+
+[node name="Orb" type="Node3D" parent="." unique_id=1454393823]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 100, 0)
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Orb" unique_id=1353981963]
+mesh = SubResource("BoxMesh_0ox0n")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Orb" unique_id=759761429]
+transform = Transform3D(0.8535533, -0.14644662, 0.49999997, 0.49999997, 0.49999997, -0.70710677, -0.14644662, 0.8535533, 0.49999997, 0, 0, 0)
+mesh = SubResource("BoxMesh_0ox0n")
+
+[node name="Area3D" type="Area3D" parent="Orb" unique_id=1354584188]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Orb/Area3D" unique_id=465214994]
+shape = SubResource("BoxShape3D_0ox0n")
+
+[node name="ShieldMesh" type="MeshInstance3D" parent="." unique_id=192090588]
+mesh = SubResource("SphereMesh_0ox0n")
+
+[node name="OrbCollectedSFX" type="AudioStreamPlayer" parent="." unique_id=149630736]
+stream = ExtResource("3_jncid")
+volume_db = 1.0
+pitch_scale = 1.52
+
+[node name="EnragedSFX" type="AudioStreamPlayer" parent="." unique_id=391166835]
+stream = ExtResource("4_r3bxh")
+volume_db = 5.0
+
+[node name="ScaredSFX" type="AudioStreamPlayer" parent="." unique_id=17795923]
+stream = ExtResource("5_wqpjq")
+volume_db = 8.0
+pitch_scale = 2.0
+
+[node name="RoarSFX" type="AudioStreamPlayer" parent="." unique_id=1283058652]
+stream = ExtResource("6_wqpjq")
+volume_db = 2.0
+pitch_scale = 2.0
+
+[node name="SmashSFX" type="AudioStreamPlayer3D" parent="." unique_id=243665818]
+stream = ExtResource("8_2avx2")
+volume_db = 6.0
+max_db = 4.0

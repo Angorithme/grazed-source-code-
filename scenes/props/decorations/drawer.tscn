@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bglubot2km37m"]
+
+[ext_resource type="Material" uid="uid://cr8ssprf3jfnb" path="res://assets/materials/bsstile_material.tres" id="1_jf20h"]
+
+[node name="Drawer" type="Node3D" unique_id=1775453718]
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=3954656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, 0.5, 0)
+size = Vector3(0.15, 0.2, 0.4)
+material = ExtResource("1_jf20h")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=107729606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, 1.5, 0)
+size = Vector3(0.15, 0.2, 0.4)
+material = ExtResource("1_jf20h")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=653875900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+use_collision = true
+size = Vector3(1.7, 2, 2.3)
+material = ExtResource("1_jf20h")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=764847517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, 0.5, 0)
+operation = 2
+size = Vector3(0.2, 0.7, 2)
+material = ExtResource("1_jf20h")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=942671708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79999995, -0.5, 0)
+operation = 2
+size = Vector3(0.2, 0.7, 2)
+material = ExtResource("1_jf20h")
